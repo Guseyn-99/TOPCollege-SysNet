@@ -59,13 +59,13 @@ int main()
                 client.Send(message + '\n');
             }
         }
-        catch (...)
+        catch (const std::exception&)
         {
             connected = false;
             client.Shutdown();
             throw;
         }
-
+        
         // Завершает блокирующий Receive перед присоединением потока.
         connected = false;
         client.Shutdown();
@@ -75,4 +75,5 @@ int main()
         std::cerr << "Chat client error: " << error.what() << std::endl;
         return 1;
     }
+    return 0;
 }
